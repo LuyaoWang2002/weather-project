@@ -1,0 +1,16 @@
+name: Build and test container
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build image
+        run: docker build -t weather-log .
+      - name: Run Django tests in the image
+        run: docker run --rm weather-log python manage.py test

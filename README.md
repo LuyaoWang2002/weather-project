@@ -1,10 +1,36 @@
 # Weather Log
 
-A Django web application for saving current weather readings to review later. Select a location, add an optional note, and save a temperature from Open-Meteo. Pittsburgh is available at setup.
+Weather Log is a Django app for saving and reviewing current weather readings. Choose a location, add an optional note, and save the latest temperature from Open-Meteo. Pittsburgh is available after setup.
 
-## Run locally
+## Features
 
-This project uses Python 3.14 and SQLite.
+| Requirement | Where to find it |
+| --- | --- |
+| Data submission | The home page at `/` has the reading form and recent records. |
+| Dashboard | `/dashboard/` charts the latest 60 saved readings for the selected location with Chart.js. |
+| Administration | `/admin/` manages locations and records after you create a superuser. |
+| Data export | The **Export Excel** link at `/export/` downloads all saved readings as `.xlsx`. |
+| Tests | Run `python manage.py test`. The suite tests submissions, handling an unavailable weather service, the dashboard, and Excel output. |
+| Container | The `Dockerfile` runs the application, and [GitHub Actions](.github/workflows/container.yml) builds it and runs tests on pushes and pull requests. |
+
+## Database
+
+A location can have multiple weather records. Each record keeps the temperature in Celsius, the time of the weather reading, the time it was saved, and an optional note. The dashboard and Excel export show Eastern Time.
+
+![ERD with Location and WeatherRecord connected by a one-to-many relationship](docs/erd.svg)
+
+## Run with Docker
+
+```sh
+docker build -t weather-log .
+docker run --rm -p 127.0.0.1:8000:8000 -v weather-log-data:/data --name weather-log weather-log
+```
+
+Open [Weather Log](http://127.0.0.1:8000/). The container applies migrations on startup. The named volume keeps the SQLite database when the container is removed. To enable admin access while the container is running, use `docker exec -it weather-log python manage.py createsuperuser`.
+
+## Run without Docker
+
+Use Python 3.14.
 
 ```sh
 python3 -m venv .venv
@@ -14,10 +40,6 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Open [Weather Log](http://127.0.0.1:8000/) to save a reading and view recent readings. Saving requires internet access to Open-Meteo. To manage locations and records at [Django Admin](http://127.0.0.1:8000/admin/), first run `python manage.py createsuperuser`.
+Open [Weather Log](http://127.0.0.1:8000/). For admin access, run `python manage.py createsuperuser` and open [Django Admin](http://127.0.0.1:8000/admin/). Both launch methods are for local use. Saving a new reading needs internet access.
 
-`Location` stores the name and coordinates. Each `WeatherRecord` belongs to one location and records the temperature, the weather reading time, the save time, and an optional note. The home page displays reading times in Eastern Time.
-
-Run automated tests with `python manage.py test`.
-
-Weather data is provided by [Open-Meteo](https://open-meteo.com/).
+Weather data is provided by [Open-Meteo](https://open-meteo.com/). The chart uses [Chart.js 4.5.1](https://www.chartjs.org/) under the included MIT license.
