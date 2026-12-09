@@ -1,35 +1,5 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Weather Log</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #f5f8fa; color: #172b3a; font: 1rem/1.5 system-ui, sans-serif; }
-    main { width: min(100% - 2rem, 54rem); margin: 3rem auto; }
-    header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-    h1, h2 { line-height: 1.2; }
-    a { color: #07566d; }
-    section { margin: 1.25rem 0; padding: 1.25rem; border: 1px solid #d9e3e9; border-radius: .75rem; background: white; }
-    h2 { margin-top: 0; }
-    label { display: block; font-weight: 600; }
-    select, input { width: min(100%, 30rem); padding: .5rem; border: 1px solid #71848f; border-radius: .3rem; font: inherit; }
-    button { padding: .55rem .85rem; border: 0; border-radius: .3rem; background: #07566d; color: white; font: inherit; cursor: pointer; }
-    .success { color: #12603b; }
-    .errorlist { color: #962e25; }
-    .table-scroll { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; text-align: left; }
-    td, th { padding: .5rem; border-bottom: 1px solid #d9e3e9; vertical-align: top; }
-    td:last-child { overflow-wrap: anywhere; }
-  </style>
-</head>
-<body>
-<main>
-  <header>
-    <h1>Weather Log</h1>
-    <a href="{% url 'admin:index' %}">Admin</a>
-  </header>
+{% extends "weather/base.html" %}
+{% block content %}
 
   {% for message in messages %}
     <p role="status" class="{{ message.tags }}">{{ message }}</p>
@@ -69,7 +39,4 @@
     {% endif %}
   </section>
 
-  <footer>Weather data from <a href="https://open-meteo.com/">Open-Meteo</a>.</footer>
-</main>
-</body>
-</html>
+{% endblock %}

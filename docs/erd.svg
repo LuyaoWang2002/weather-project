@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="288" viewBox="0 0 760 288" role="img" aria-labelledby="title">
+  <title id="title">Weather Log database. One Location has zero or more WeatherRecords.</title>
+  <rect width="760" height="288" rx="14" fill="#f5f8fa"/>
+  <g fill="#fff" stroke="#8ca4b1" stroke-width="2">
+    <rect x="30" y="50" width="225" height="163" rx="8"/>
+    <rect x="460" y="50" width="270" height="207" rx="8"/>
+  </g>
+  <path d="M255 135H460 M269 127v16 M275 127v16 M447 135l13 -8 M447 135l13 8" stroke="#07566d" stroke-width="2" fill="none"/>
+  <circle cx="440" cy="135" r="5" fill="#f5f8fa" stroke="#07566d" stroke-width="2"/>
+  <g font-family="system-ui, sans-serif" fill="#172b3a">
+    <g font-size="19" font-weight="700">
+      <text x="48" y="79">Location</text>
+      <text x="478" y="79">WeatherRecord</text>
+    </g>
+    <g font-size="15">
+      <text x="48" y="107">id (PK)</text>
+      <text x="48" y="129">name (unique)</text>
+      <text x="48" y="151">latitude</text>
+      <text x="48" y="173">longitude</text>
+      <text x="478" y="107">id (PK)</text>
+      <text x="478" y="129">location_id (FK)</text>
+      <text x="478" y="151">temperature_c</text>
+      <text x="478" y="173">observed_at</text>
+      <text x="478" y="195">saved_at</text>
+      <text x="478" y="217">note</text>
+      <text x="280" y="120">1</text>
+      <text x="397" y="120">0..*</text>
+    </g>
+  </g>
+</svg>

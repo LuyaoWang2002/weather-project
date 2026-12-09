@@ -1,0 +1,26 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Weather Log{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'weather/site.css' %}">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Weather Log</h1>
+    <nav aria-label="Main navigation">
+      <a href="{% url 'weather-log' %}">Log</a>
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+      <a href="{% url 'export-readings' %}">Export Excel</a>
+      <a href="{% url 'admin:index' %}">Admin</a>
+    </nav>
+  </header>
+  {% block content %}{% endblock %}
+  <footer>Weather data from <a href="https://open-meteo.com/">Open-Meteo</a>.</footer>
+</main>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% extends "weather/base.html" %}
+{% load static %}
+{% block title %}Temperature Dashboard · Weather Log{% endblock %}
+{% block content %}
+<section>
+  <h2>Temperature dashboard</h2>
+  <form method="get">
+    {{ form.as_p }}
+    <button type="submit">Show readings</button>
+  </form>
+</section>
+<section>
+  <h2>{% if location %}{{ location }} temperatures{% else %}Saved temperatures{% endif %}</h2>
+  {% if points %}
+    <p>Up to 60 recently saved readings. Times are in Eastern Time.</p>
+    <div class="chart"><canvas id="temperature-chart" role="img" aria-label="Line chart of saved temperatures in degrees Celsius"></canvas></div>
+    <p id="chart-error" hidden>The chart could not load. You can view the readings in the log or export them to Excel.</p>
+    {{ points|json_script:"temperature-data" }}
+  {% else %}
+    <p>No readings to chart. <a href="{% url 'weather-log' %}">Save a reading</a> first.</p>
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}
+  {% if points %}
+    <script src="{% static 'weather/vendor/chart.umd.min.js' %}"></script>
+    <script src="{% static 'weather/dashboard.js' %}"></script>
+  {% endif %}
+{% endblock %}
