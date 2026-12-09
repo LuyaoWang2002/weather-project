@@ -10,8 +10,8 @@ Weather Log is a Django app for saving and reviewing current weather readings. C
 | Dashboard | `/dashboard/` charts the latest 60 saved readings for the selected location with Chart.js. |
 | Administration | `/admin/` manages locations and records after you create a superuser. |
 | Data export | The **Export Excel** link at `/export/` downloads all saved readings as `.xlsx`. |
-| Tests | Run `python manage.py test`. The suite tests submissions, handling an unavailable weather service, the dashboard, and Excel output. |
-| Container | The `Dockerfile` runs the application, and [GitHub Actions](.github/workflows/container.yml) builds it and runs tests on pushes and pull requests. |
+| Tests | Run `python -m pytest`. The suite tests submissions, handling an unavailable weather service, the dashboard, and Excel output. |
+| Container | The `Dockerfile` runs the application, and [GitHub Actions](.github/workflows/container.yml) builds and tests it, then publishes the image from `main` to GitHub Packages. |
 
 ## Database
 
@@ -20,6 +20,15 @@ A location can have multiple weather records. Each record keeps the temperature 
 ![ERD with Location and WeatherRecord connected by a one-to-many relationship](docs/erd.svg)
 
 ## Run with Docker
+
+The published image supports Intel/AMD and Apple Silicon. To pull and run it:
+
+```sh
+docker pull ghcr.io/luyaowang2002/weather-project:latest
+docker run --rm -p 127.0.0.1:8000:8000 -v weather-log-data:/data --name weather-log ghcr.io/luyaowang2002/weather-project:latest
+```
+
+To build from the repository:
 
 ```sh
 docker build -t weather-log .
